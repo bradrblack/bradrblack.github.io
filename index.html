@@ -1,252 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <title>Bradster</title>
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
-    <style>
-        html, body {
-            position: relative;
-            height: 100%;
-            background: #000;
-            margin: 0;
-            padding: 0;
-            font-family: "Courier New", Courier, monospace;
-            font-size: 16px;
-            color: #0F0;
-            overflow: auto;
-        }
-        
-        #c {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-        
-        #terminal-wrapper {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        
-        #start-button {
-            background-color: rgba(0, 0, 0, 0.9);
-            border: 2px solid #0f0;
-            padding: 10px 15px;
-            cursor: pointer;
-            font-size: 20px;
-            color: #0f0;
-            transition: all 0.3s;
-            display: none;
-            position: absolute;
-  margin-left: auto;
-  margin-right: auto;
-        }
-        
-        #start-button:hover {
-            background-color: rgba(0, 255, 0, 0.1);
-            transform: scale(1.05);
-        }
-        
-        #pg-button {
-            background-color: rgba(0, 0, 0, 0.9);
-            border: 2px solid #0f0;
-            padding: 10px 15px;
-            cursor: pointer;
-            font-size: 20px;
-            color: #0f0;
-            transition: all 0.3s;
-            display: none;
-            position: absolute;
-            margin: 80px;
-	    bottom: 0;
-            right: 0;
-        }
-        
-        #pg-button:hover {
-            background-color: rgba(0, 255, 0, 0.1);
-            transform: scale(1.05);
-        }
-        
-        #terminal {
-            display: none;
-            background-color: rgba(0, 0, 0, 0.85);
-            padding: 0px 20px 20px 20px;
-            width: 90%;
-            max-width: 800px;
-            min-height: 500px;
-            border: 1px solid #0f0;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            overflow: hidden;
-        }
-        
-        #login-box {
-            text-align: left;
-            white-space: pre;
-            background-color: transparent;
-            padding: 5px;
-            margin-top: 5px;;
-        }
-
-        #output {
-            margin: 0;
-            padding: 0;
-            white-space: pre-wrap; /* preserve newlines without extra spacing */
-            line-height: 1.2;
-        }
-
-        #output:empty {
-            line-height: 0;
-            height: 0;
-        }
-        
-#terminal-content {
-    display: none;
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    max-height: 450px;
-    overflow-y: auto;
-    padding: 0;
-    margin: 0;
-    padding-top: 0; /* ensure content starts at the very top */
+<meta charset="utf-8">
+<title>Bradster</title>
+<meta name="description" content="A pretend Unix terminal with a few puzzles in it.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { color-scheme: dark; --g: #0f0; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: #000; color: var(--g); font: 16px "Courier New", Courier, monospace; overflow: hidden; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; }
+#start-button { display: none; position: fixed; background: rgba(0,0,0,.9); border: 2px solid var(--g); padding: 10px 15px; font: 20px "Courier New", Courier, monospace; color: var(--g); cursor: pointer; text-decoration: none; }
+#start-button { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+#start-button:hover { background: rgba(0,60,0,.9); }
+:focus-visible { outline: 2px solid #0ff; outline-offset: 2px; }
+#terminal { display: none; flex-direction: column; position: fixed; left: 50%; top: calc(var(--top, 0px) + var(--vh, 100vh) / 2); transform: translate(-50%, -50%); width: 90%; max-width: 800px; height: min(560px, calc(var(--vh, 100vh) - 40px)); background: rgba(0,0,0,.88); border: 1px solid var(--g); }
+#terminal-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px; line-height: 1.25; -webkit-text-size-adjust: 100%; }
+#output { white-space: pre-wrap; overflow-wrap: anywhere; }
+#line { display: flex; flex-wrap: wrap; margin: 0; }
+#line[hidden] { display: none; }
+#prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
+#command-input { flex: 1 1 9em; min-width: 0; padding: 0; margin: 0; border: 0; border-radius: 0; outline: none; background: transparent; color: var(--g); caret-color: var(--g); font: inherit; line-height: inherit; }
+#command-input.masked { -webkit-text-security: disc; }
+.prompt-user { color: #ff0; } .prompt-at { color: #fff; } .prompt-host { color: #d4d; } .prompt-dir { color: #0ff; }
+.dim { color: #6b6; } .c31 { color: #f66; } .c32 { color: #8f8; font-weight: bold; } .c33 { color: #ff0; } .c34 { color: #6af; font-weight: bold; } .c35 { color: #d4d; } .c36 { color: #0ff; } .c37 { color: #fff; }
+#keys { display: none; overflow-x: auto; border-top: 1px solid #070; }
+#keys button { flex: 1 0 auto; min-width: 44px; height: 44px; padding: 0 8px; background: none; border: 0; border-right: 1px solid #040; color: var(--g); font: 16px "Courier New", Courier, monospace; cursor: pointer; }
+#keys button:active { background: #040; }
+#close { position: absolute; right: 0; top: 0; width: 44px; height: 44px; z-index: 1; background: #000; border: 0; color: var(--g); font: 20px "Courier New", Courier, monospace; cursor: pointer; }
+@media (pointer: coarse), (max-width: 600px) {
+  #terminal { width: 100%; height: var(--vh, 100vh); border-width: 1px 0; }
+  #terminal-content { padding: 10px; font-size: 13px; }
+  #command-input { font-size: 16px; }
+  #keys { display: flex; }
 }
-        
-        input {
-            background-color: #000;
-            border: none;
-            color: #0f0;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 16px;
-            outline: none;
-            width: 200px;
-        }
-        
-        input[type="password"] {
-            background-color: #000;
-        }
-        
-        #command-input {
-            background-color: transparent;
-            border: none;
-            color: #0f0;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 16px;
-            outline: none;
-            width: calc(100% - 50px);
-        }
-        
-.command-line {
-    display: flex;
-    line-height: 1.2;
-    font-size: 16px;
-}
-        
-        .prompt {
-            color: #0f0;
-        }
-        
-        .prompt-user {
-            color: #ff0;
-        }
-        
-        .prompt-at {
-            color: #fff;
-        }
-        
-        .prompt-host {
-            color: #a0a;
-        }
-        
-        .prompt-dir {
-            color: #0ff;
-        }
-        
-        .prompt-symbol {
-            color: #0f0;
-        }
-
-    </style>
+</style>
 </head>
 <body>
-    <canvas id="c"></canvas>
-    
-    <div id="terminal-wrapper">
-        <div id="start-button">?</div>
-        <div id="pg-button">pixel-gadget</div>
-        
-        <div id="terminal">
-            <div id="login-box">username: <input type="text" id="username" maxlength="20">
-password: <input type="password" id="password" maxlength="20">
-            </div>
-            
-            <div id="terminal-content">
-                <div id="output"></div><div class="command-line">
-                    <span class="prompt" id="prompt">user@bradster:~$ </span>
-                    <input type="text" id="command-input" autocomplete="off" spellcheck="false">
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Matrix Rain Animation -->
-    <script>
-        function draw() {
-            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
-            ctx.fillRect(0, 0, c.width, c.height);
-            ctx.fillStyle = "#0F0";
-            ctx.font = font_size + "px courier";
-            br = "BRAD";
-            for (var a = 0; a < drops.length; a++) {
-                var b = j[Math.floor(Math.random() * j.length)];
-                if (br.indexOf(b) > -1) {
-                    ctx.fillStyle = 'hsl(' + 360 * Math.random() + ', 50%, 60%)';
-                } else {
-                    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
-                    ctx.fillStyle = "#0F0";
-                }
-                ctx.fillText(b, a * font_size, drops[a] * font_size);
-
-                if (drops[a] * font_size > c.height && Math.random() > .97) {
-                    drops[a] = 0;
-                }
-                drops[a]++;
-            }
-        }
-
-        var c = document.getElementById("c");
-        ctx = c.getContext("2d");
-
-        c.height = window.innerHeight;
-        c.width = window.innerWidth;
-
-        var j = "BRADSTER01234567890!#墨白锐";
-        j = j.split("");
-
-        for (var font_size = 20, columns = c.width / font_size, drops = [], x = 0; x < columns; x++)
-            drops[x] = 1;
-        setInterval(draw, 50);
-
-        // Resize canvas on window resize
-        window.addEventListener('resize', function() {
-            c.height = window.innerHeight;
-            c.width = window.innerWidth;
-            columns = c.width / font_size;
-            drops = [];
-            for (var x = 0; x < columns; x++)
-                drops[x] = 1;
-        });
-    </script>
-    <script src="term.min.js"></script>
+<canvas id="c" aria-hidden="true"></canvas>
+<button id="start-button" aria-label="Open terminal">?</button>
+<div id="terminal" role="region" aria-label="Terminal">
+  <button id="close" aria-label="Close terminal">x</button>
+  <div id="terminal-content">
+    <div id="output" role="log" aria-live="polite"></div>
+    <form id="line" autocomplete="off"><span id="prompt"></span><input id="command-input" type="text" aria-label="Command" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="2000"></form>
+  </div>
+  <div id="keys"><button data-k="Tab">Tab</button><button data-k="Up" aria-label="Previous command">↑</button><button data-k="Down" aria-label="Next command">↓</button><button>|</button><button>/</button><button>-</button><button>~</button><button>"</button><button>'</button><button>$</button><button>*</button><button>&gt;</button><button data-k="Ctrl-C">^C</button></div>
+</div>
+<script>
+{
+  const c = document.getElementById('c'), ctx = c.getContext('2d'), size = 20, chars = [...'BRADSTER01234567890!#墨白锐'];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let drops = [];
+  const reset = () => {
+    const n = Math.ceil(innerWidth / size);
+    if (c.width !== innerWidth || c.height < innerHeight) { c.width = innerWidth; c.height = innerHeight; }
+    drops = Array.from({ length: n }, (_, i) => drops[i] ?? 1);
+  };
+  const draw = () => {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.05)'; ctx.fillRect(0, 0, c.width, c.height); ctx.font = size + 'px courier';
+    const xmas = document.body.classList.contains('festive');
+    drops.forEach((y, x) => {
+      const ch = xmas && Math.random() < .3 ? '*' : chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillStyle = xmas ? ['#f33', '#0f0', '#fd5', '#fff'][x % 4] : 'BRAD'.includes(ch) ? `hsl(${360 * Math.random()}, 50%, 60%)` : '#0F0';
+      ctx.fillText(ch, x * size, y * size);
+      drops[x] = y * size > c.height && Math.random() > .97 ? 0 : y + 1;
+    });
+  };
+  reset(); addEventListener('resize', reset);
+  if (still) for (let i = 0; i < 40; i++) draw(); else setInterval(draw, 50);
+}
+</script>
+<script src="term.bundle.js"></script>
 </body>
 </html>
