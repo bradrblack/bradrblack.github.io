@@ -11,15 +11,15 @@ export const USERS = {
 };
 
 export const HINTS = {
-  guest: ['Look around with ls, then read a file with cat.',
-    'secret.txt has been scrambled: each letter is swapped for the one 13 places along.',
-    'Try: rot13 secret.txt    Then switch user with: su elf'],
-  elf: ['Plain ls does not show everything. Read README.txt.',
-    'Names that start with a dot are hidden. ls -a shows them, one folder at a time.',
-    'Try: find workshop -name ".*"    Then cat what turns up.'],
-  sysop: ['Read notes.txt. The log is long, so do not read it by eye.',
-    'grep keeps the lines you want, awk picks a column, and sort | uniq -c counts repeats.',
-    `Try: grep "invalid user" /var/log/auth.log | awk '{print $11}' | sort | uniq -c | sort -n`],
+  guest: ['Look in every folder. Are you sure you have seen every file?',
+    'ls keeps some things to itself. man ls lists its options.',
+    'Names that start with a dot are hidden. Try: find . -name ".*"    Then cat what turns up, and switch user with: su elf'],
+  elf: ['secret.txt is not random. The spaces and punctuation look about right, only the letters are wrong.',
+    'Every letter has moved the same distance along the alphabet. Julius Caesar did this too.',
+    'Halfway round the alphabet is 13 letters. Try: rot13 secret.txt'],
+  sysop: ['Read notes.txt. What would the log show if you typed a password in the wrong box?',
+    'Most of the log is bots. Work out what they have in common, then look for what does not fit.',
+    `Count the names that were tried. Try: grep "invalid user" /var/log/auth.log | awk '{print $11}' | sort | uniq -c`],
   root: ['You are root. There is nobody left to become. Try: cat congrats.txt'],
 };
 
@@ -71,7 +71,7 @@ export const ROOT_MOTD = ART.split('\n').map((row, y) => [...row].map((c, x) => 
 export const CONGRATS = `
   *  .  *   YOU ARE ROOT   *  .  *
 
-You undid a cipher, found a hidden file and
+You found a hidden file, undid a cipher and
 picked one line out of a noisy log.
 
 Merry Christmas and Happy New Year!!
@@ -144,37 +144,33 @@ ff02::2         ip6-allrouters
 Each one is hiding the password for the next.
 There is a holiday surprise waiting for whoever makes it to root.
 
-Start with secret.txt.
+The password for elf is somewhere in this directory tree.
 
 Stuck? Type hint.
 `],
     '/home/guest/TODO.txt': ['guest', 0o644, 'My To Do List...\n\n1) finish the site\n2) push to github\n3) sleep\n'],
-    '/home/guest/secret.txt': ['guest', 0o644, `${rot13(pick(QUOTES))}\n\nGur cnffjbeq sbe rys vf: tvatreoernq\n`],
+
+    '/home/guest/workshop': d('guest'), '/home/guest/workshop/toys': d('guest'), '/home/guest/workshop/ribbon': d('guest'), '/home/guest/workshop/coal': d('guest'),
+    '/home/guest/workshop/toys/trains.txt': ['guest', 0o644, '12 wooden trains, 11 whistles. Find the missing whistle.\n'],
+    '/home/guest/workshop/toys/robots.txt': ['guest', 0o644, 'User-agent: *\nDisallow: /coal\n'],
+    '/home/guest/workshop/ribbon/colours.txt': ['guest', 0o644, 'red\ngreen\ngold\nsilver\n'],
+    '/home/guest/workshop/coal/list.txt': ['guest', 0o644, 'People who use cat on one file and pipe it to grep.\n'],
+    '/home/guest/workshop/coal/.nothing-to-see-here': ['guest', 0o600, un('ZWxmIHBhc3N3b3JkOiBnaW5nZXJicmVhZA==') + '\n'],
 
     '/home/elf/README.txt': ['elf', 0o644, `Hi elf,
 
-I put the sysop password somewhere in your workshop folder.
-You won't see it with a plain ls. Tidy up after yourself.
+The sysop password is in secret.txt.
+I took precautions, in case someone else gets in here.
 
  - sysop
 `],
-    '/home/elf/workshop': d('elf'), '/home/elf/workshop/toys': d('elf'), '/home/elf/workshop/ribbon': d('elf'), '/home/elf/workshop/coal': d('elf'),
-    '/home/elf/workshop/toys/trains.txt': ['elf', 0o644, '12 wooden trains, 11 whistles. Find the missing whistle.\n'],
-    '/home/elf/workshop/toys/robots.txt': ['elf', 0o644, 'User-agent: *\nDisallow: /coal\n'],
-    '/home/elf/workshop/ribbon/colours.txt': ['elf', 0o644, 'red\ngreen\ngold\nsilver\n'],
-    '/home/elf/workshop/coal/list.txt': ['elf', 0o644, 'People who use cat on one file and pipe it to grep.\n'],
-    '/home/elf/workshop/coal/.nothing-to-see-here': ['elf', 0o600, un('c3lzb3AgcGFzc3dvcmQ6IHNub3dnbG9iZS04OA==') + '\n'],
+    '/home/elf/secret.txt': ['elf', 0o600, `${rot13(pick(QUOTES))}\n\nGur cnffjbeq sbe flfbc vf: fabjtybor-88\n`],
 
     '/home/sysop/notes.txt': ['sysop', 0o600, `Note to self:
 
 Did it again. Typed root's password where the user name goes.
-The server logs that as a failed login for an "invalid user", so
-the password is now sitting in /var/log/auth.log.
-
-The bots try the same few names over and over all day long.
-Mine will be the one that only shows up once.
-
-Clean that up before anyone notices.
+Every login attempt ends up in /var/log/auth.log, so I need to
+clean that up before anyone notices.
 `],
     '/root/motd': ['root', 0o644, ROOT_MOTD],
     '/root/congrats.txt': ['root', 0o600, CONGRATS],

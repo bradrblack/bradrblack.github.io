@@ -259,7 +259,7 @@ const HELP = `Look around   ls  cd  pwd  tree  find  file
 Read files    cat  head  tail  less  wc
 Search, sort  grep  awk  sed  sort  uniq  cut  tr
 This machine  whoami  id  su  ps  uptime  uname  date
-For fun       fortune  rot13
+For fun       fortune
 
 Pipes, redirects, variables, loops and functions work.
 man NAME explains a command. Tab completes. Stuck? Type hint.

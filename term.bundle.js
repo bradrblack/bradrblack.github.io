@@ -1623,7 +1623,7 @@ ${x.join(`
 `,exitCode:2,env:Fr(this.state.env,c.env)});if(E instanceof RangeError)return l({stdout:"",stderr:`bash: ${Bt(E.message)}
 `,exitCode:1,env:Fr(this.state.env,c.env)});throw E}finally{w?.deactivate()}}catch(p){if(p instanceof Ke)return l({stdout:p.stdout,stderr:p.stderr,exitCode:124,env:Fr(this.state.env,c.env)});if(p instanceof D)return l({stdout:p.stdout,stderr:Bt(p.stderr),exitCode:D.EXIT_CODE,internalOutputAccounting:p.internalOutputAccounting,env:Fr(this.state.env,c.env)});throw p}finally{u.cleanup()}}async readFile(e){return this.fs.readFile(this.fs.resolvePath(this.state.cwd,e))}async writeFile(e,t){return this.fs.writeFile(this.fs.resolvePath(this.state.cwd,e),t)}getCwd(){return this.state.cwd}getEnv(){return Ur(this.state.env)}registerTransformPlugin(e){this.transformPlugins.push(e)}transform(e){M0(e,this.limits.maxSourceBytes);let t=H0(e),r=ws(t,{maxHeredocSize:this.limits.maxHeredocSize}),i=Object.create(null);for(let n of this.transformPlugins){let s=n.transform({ast:r,metadata:i});r=s.ast,s.metadata&&(i=ll(i,s.metadata))}return{script:UR(r),ast:r,metadata:i}}};function Sz(e,t){let r=t;for(let i=0;i<e.length;i++){let n=e[i];if(r==="single")n==="'"&&(r="none");else if(r==="double")n==="\\"?i++:n==='"'&&(r="none");else if(n==="'")r="single";else if(n==='"')r="double";else if(n==="\\")i++;else if(n==="#"&&(i===0||/\s/.test(e[i-1])))break}return r}function H0(e){let t=e.split(`
 `),r=[],i=[],n="none";for(let s=0;s<t.length;s++){let a=t[s];if(i.length>0){let c=i[i.length-1];if((c.stripTabs?a.replace(/^\t+/,""):a)===c.delimiter){r.push(a.trimStart()),i.pop();continue}r.push(a);continue}let o=n,l=o==="none"?a.trimStart():a;if(r.push(l),n=Sz(a,o),o!=="none")continue;let u=/<<(-?)\s*(['"]?)([\w-]+)\2/g;for(let c of l.matchAll(u)){let p=c[1]==="-",h=c[3];i.push({delimiter:h,stripTabs:p})}}return r.join(`
-`)}var Az=new TextDecoder("utf-8",{fatal:!0});function z0(e){if(!e)return e;let t=!1;for(let i=0;i<e.length;i++){let n=e.charCodeAt(i);if(n>255)return e;n>127&&(t=!0)}if(!t)return e;let r=new Uint8Array(e.length);for(let i=0;i<e.length;i++)r[i]=e.charCodeAt(i);try{return Az.decode(r)}catch{return e}}function kz(e,t,r,i,n,s){if(e===void 0)return;let a=t==="bytes"?e.length:V(e);if(a>r||a>i)throw new D(`stdin size limit exceeded (${Math.min(r,i)} bytes)`,"string_length");return s||n.consumeInput(a,"stdin"),t==="bytes"?e:kn(e)}var Qa=e=>e.replace(/[a-z]/gi,t=>String.fromCharCode(t.charCodeAt(0)+(t.toLowerCase()<"n"?13:-13))),rA=e=>atob(e),Or={guest:{uid:1001,home:"/home/guest",hash:null},elf:{uid:1002,home:"/home/elf",hash:"57c63d5a157ce1cd98e657cf3363fed8d188fab934e1917a2559b736b6b7db67"},sysop:{uid:1e3,home:"/home/sysop",hash:"f789f2cb2ad0d719000ac333312b562201659ac0f3bb3a01160ca59fe1e57c85"},root:{uid:0,home:"/root",hash:"b9049bd8a5ba1f92840bc381b08d15ec7d9b4350aae5329d46636951adbc0f84"}},iA={guest:["Look around with ls, then read a file with cat.","secret.txt has been scrambled: each letter is swapped for the one 13 places along.","Try: rot13 secret.txt    Then switch user with: su elf"],elf:["Plain ls does not show everything. Read README.txt.","Names that start with a dot are hidden. ls -a shows them, one folder at a time.",'Try: find workshop -name ".*"    Then cat what turns up.'],sysop:["Read notes.txt. The log is long, so do not read it by eye.","grep keeps the lines you want, awk picks a column, and sort | uniq -c counts repeats.",`Try: grep "invalid user" /var/log/auth.log | awk '{print $11}' | sort | uniq -c | sort -n`],root:["You are root. There is nobody left to become. Try: cat congrats.txt"]},Nz=['"The only way to do great work is to love what you do." - Steve Jobs','"Innovation distinguishes between a leader and a follower." - Steve Jobs','"Be yourself; everyone else is already taken." - Oscar Wilde','"Two things are infinite: the universe and human stupidity." - Albert Einstein','"In the middle of difficulty lies opportunity." - Albert Einstein','"The future belongs to those who believe in the beauty of their dreams." - Eleanor Roosevelt','"It is during our darkest moments that we must focus to see the light." - Aristotle','"Life is what happens when you are busy making other plans." - John Lennon','"The way to get started is to quit talking and begin doing." - Walt Disney','"Do not go where the path may lead, go instead where there is no path." - Ralph Waldo Emerson'],nA=["A computer program does what you tell it to do, not what you want it to do.","The best way to predict the future is to implement it.","There are only 10 types of people: those who understand binary and those who don't.","To err is human, to really foul up requires the root password.","Unix is user-friendly. It's just very selective about who its friends are.","I'd explain it to you, but your kernel wouldn't understand.","Real programmers count from 0."],nd=e=>e[Math.floor(Math.random()*e.length)],Iz=String.raw`
+`)}var Az=new TextDecoder("utf-8",{fatal:!0});function z0(e){if(!e)return e;let t=!1;for(let i=0;i<e.length;i++){let n=e.charCodeAt(i);if(n>255)return e;n>127&&(t=!0)}if(!t)return e;let r=new Uint8Array(e.length);for(let i=0;i<e.length;i++)r[i]=e.charCodeAt(i);try{return Az.decode(r)}catch{return e}}function kz(e,t,r,i,n,s){if(e===void 0)return;let a=t==="bytes"?e.length:V(e);if(a>r||a>i)throw new D(`stdin size limit exceeded (${Math.min(r,i)} bytes)`,"string_length");return s||n.consumeInput(a,"stdin"),t==="bytes"?e:kn(e)}var Qa=e=>e.replace(/[a-z]/gi,t=>String.fromCharCode(t.charCodeAt(0)+(t.toLowerCase()<"n"?13:-13))),rA=e=>atob(e),Or={guest:{uid:1001,home:"/home/guest",hash:null},elf:{uid:1002,home:"/home/elf",hash:"57c63d5a157ce1cd98e657cf3363fed8d188fab934e1917a2559b736b6b7db67"},sysop:{uid:1e3,home:"/home/sysop",hash:"f789f2cb2ad0d719000ac333312b562201659ac0f3bb3a01160ca59fe1e57c85"},root:{uid:0,home:"/root",hash:"b9049bd8a5ba1f92840bc381b08d15ec7d9b4350aae5329d46636951adbc0f84"}},iA={guest:["Look in every folder. Are you sure you have seen every file?","ls keeps some things to itself. man ls lists its options.",'Names that start with a dot are hidden. Try: find . -name ".*"    Then cat what turns up, and switch user with: su elf'],elf:["secret.txt is not random. The spaces and punctuation look about right, only the letters are wrong.","Every letter has moved the same distance along the alphabet. Julius Caesar did this too.","Halfway round the alphabet is 13 letters. Try: rot13 secret.txt"],sysop:["Read notes.txt. What would the log show if you typed a password in the wrong box?","Most of the log is bots. Work out what they have in common, then look for what does not fit.",`Count the names that were tried. Try: grep "invalid user" /var/log/auth.log | awk '{print $11}' | sort | uniq -c`],root:["You are root. There is nobody left to become. Try: cat congrats.txt"]},Nz=['"The only way to do great work is to love what you do." - Steve Jobs','"Innovation distinguishes between a leader and a follower." - Steve Jobs','"Be yourself; everyone else is already taken." - Oscar Wilde','"Two things are infinite: the universe and human stupidity." - Albert Einstein','"In the middle of difficulty lies opportunity." - Albert Einstein','"The future belongs to those who believe in the beauty of their dreams." - Eleanor Roosevelt','"It is during our darkest moments that we must focus to see the light." - Aristotle','"Life is what happens when you are busy making other plans." - John Lennon','"The way to get started is to quit talking and begin doing." - Walt Disney','"Do not go where the path may lead, go instead where there is no path." - Ralph Waldo Emerson'],nA=["A computer program does what you tell it to do, not what you want it to do.","The best way to predict the future is to implement it.","There are only 10 types of people: those who understand binary and those who don't.","To err is human, to really foul up requires the root password.","Unix is user-friendly. It's just very selective about who its friends are.","I'd explain it to you, but your kernel wouldn't understand.","Real programmers count from 0."],nd=e=>e[Math.floor(Math.random()*e.length)],Iz=String.raw`
           *                   _____
          /^\                 |     |
         /o^^\                |=====|
@@ -1645,7 +1645,7 @@ ${x.join(`
 `,ad=`
   *  .  *   YOU ARE ROOT   *  .  *
 
-You undid a cipher, found a hidden file and
+You found a hidden file, undid a cipher and
 picked one line out of a noisy log.
 
 Merry Christmas and Happy New Year!!
@@ -1685,7 +1685,7 @@ tmpfs           /tmp            tmpfs   defaults  0       0
 Each one is hiding the password for the next.
 There is a holiday surprise waiting for whoever makes it to root.
 
-Start with secret.txt.
+The password for elf is somewhere in this directory tree.
 
 Stuck? Type hint.
 `],"/home/guest/TODO.txt":["guest",420,`My To Do List...
@@ -1693,34 +1693,29 @@ Stuck? Type hint.
 1) finish the site
 2) push to github
 3) sleep
-`],"/home/guest/secret.txt":["guest",420,`${Qa(nd(Nz))}
-
-Gur cnffjbeq sbe rys vf: tvatreoernq
-`],"/home/elf/README.txt":["elf",420,`Hi elf,
-
-I put the sysop password somewhere in your workshop folder.
-You won't see it with a plain ls. Tidy up after yourself.
-
- - sysop
-`],"/home/elf/workshop":r("elf"),"/home/elf/workshop/toys":r("elf"),"/home/elf/workshop/ribbon":r("elf"),"/home/elf/workshop/coal":r("elf"),"/home/elf/workshop/toys/trains.txt":["elf",420,`12 wooden trains, 11 whistles. Find the missing whistle.
-`],"/home/elf/workshop/toys/robots.txt":["elf",420,`User-agent: *
+`],"/home/guest/workshop":r("guest"),"/home/guest/workshop/toys":r("guest"),"/home/guest/workshop/ribbon":r("guest"),"/home/guest/workshop/coal":r("guest"),"/home/guest/workshop/toys/trains.txt":["guest",420,`12 wooden trains, 11 whistles. Find the missing whistle.
+`],"/home/guest/workshop/toys/robots.txt":["guest",420,`User-agent: *
 Disallow: /coal
-`],"/home/elf/workshop/ribbon/colours.txt":["elf",420,`red
+`],"/home/guest/workshop/ribbon/colours.txt":["guest",420,`red
 green
 gold
 silver
-`],"/home/elf/workshop/coal/list.txt":["elf",420,`People who use cat on one file and pipe it to grep.
-`],"/home/elf/workshop/coal/.nothing-to-see-here":["elf",384,rA("c3lzb3AgcGFzc3dvcmQ6IHNub3dnbG9iZS04OA==")+`
+`],"/home/guest/workshop/coal/list.txt":["guest",420,`People who use cat on one file and pipe it to grep.
+`],"/home/guest/workshop/coal/.nothing-to-see-here":["guest",384,rA("ZWxmIHBhc3N3b3JkOiBnaW5nZXJicmVhZA==")+`
+`],"/home/elf/README.txt":["elf",420,`Hi elf,
+
+The sysop password is in secret.txt.
+I took precautions, in case someone else gets in here.
+
+ - sysop
+`],"/home/elf/secret.txt":["elf",384,`${Qa(nd(Nz))}
+
+Gur cnffjbeq sbe flfbc vf: fabjtybor-88
 `],"/home/sysop/notes.txt":["sysop",384,`Note to self:
 
 Did it again. Typed root's password where the user name goes.
-The server logs that as a failed login for an "invalid user", so
-the password is now sitting in /var/log/auth.log.
-
-The bots try the same few names over and over all day long.
-Mine will be the one that only shows up once.
-
-Clean that up before anyone notices.
+Every login attempt ends up in /var/log/auth.log, so I need to
+clean that up before anyone notices.
 `],"/root/motd":["root",420,sd],"/root/congrats.txt":["root",384,ad]}}var aA=new Set(["gzip","gunzip","zcat","html-to-markdown"]),zs=e=>{let t=[];for(let r of e.split("/"))r===".."?t.pop():r&&r!=="."&&t.push(r);return"/"+t.join("/")},Gs=(e,t)=>zs(t.startsWith("/")?t:e+"/"+t),Hs=e=>e.slice(0,e.lastIndexOf("/"))||"/",Et=(e="")=>({stdout:e,stderr:"",exitCode:0}),Kt=(e,t=1)=>({stdout:"",stderr:e+`
 `,exitCode:t});async function lA(e,t){let r=Or[e];if(!r)return!1;if(!r.hash)return!0;let i=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t.trim()));return[...new Uint8Array(i)].map(n=>n.toString(16).padStart(2,"0")).join("")===r.hash}var hu=class{constructor(t,r=new Date){this.cols=80,this.stack=[],this.history=[],this.hintAt={},this.owner=new Map,this.denied=new Set,this.deniedDirs=new Set,this.booted=r.getTime()-893*36e5,this.setUser("root");let i=this.raw=new xs,n=new Date(r.getTime()-3*864e5);this.ready=(async()=>{for(let[s,[a,o,l]]of Object.entries(sA(r)))l===void 0?await i.mkdir(s,{recursive:!0}):await i.writeFile(s,l),await i.chmod(s,o),this.owner.set(s,a);for(let s of this.owner.keys())await i.utimes(s,n,s==="/var/log/auth.log"?r:n);this.bash=new eA({fs:this.guard(i),cwd:"/",customCommands:this.commands(),commands:Cf().filter(s=>!aA.has(s)),executionLimits:{maxCommandCount:2e4,maxLoopIterations:2e4,maxCallDepth:60}}),this.names=[...new Set([...Cf().filter(s=>!aA.has(s)),...this.custom,"cd","exit","logout"])].sort(),this.setUser(t)})()}setUser(t,r){let i=Or[t].home;this.user=t,this.cwd=r||i,this.functions=[],this.last=0,this.env={TZ:Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC",HOME:i,USER:t,LOGNAME:t,HOSTNAME:"bradster",SHELL:"/bin/bash",TERM:"xterm-256color",LANG:"en_CA.UTF-8",PATH:"/usr/local/bin:/usr/bin:/bin",PWD:this.cwd,BASH_ALIAS_ll:"ls -l",BASH_ALIAS_la:"ls -A"}}get tilde(){let t=Or[this.user].home;return this.cwd===t?"~":this.cwd.startsWith(t+"/")?"~"+this.cwd.slice(t.length):this.cwd}ownerOf(t){return this.owner.get(t)||"root"}async may(t,r){if(this.user==="root")return!0;let i;try{i=await this.raw.stat(t)}catch{return!0}return!!((this.ownerOf(t)===this.user?i.mode>>6:i.mode)&r)}async reach(t){for(let r=Hs(t);;r=Hs(r)){if(!await this.may(r,1))return!1;if(r==="/")return!0}}deny(t,r){return this.denied.add(t),r&&this.deniedDirs.add(t),new Error(`EACCES: permission denied, '${t}'`)}guard(t){let r=this,i={},n=async c=>{if(!await r.reach(c))throw r.deny(c)},s=async c=>{await n(c);let p=Hs(c);for(;p!=="/"&&!await t.exists(p);)p=Hs(p);if(!await r.may(p,2)||r.user!=="root"&&(await t.stat(p)).mode&512&&await t.exists(c)&&r.ownerOf(c)!==r.user)throw r.deny(c)},a=async c=>{if(await n(c),c=await u(c),await n(c),await t.exists(c)){if(!await r.may(c,2))throw r.deny(c)}else await s(c)},o=c=>{r.owner.has(c)||r.owner.set(c,r.user)},l=(c,p,h)=>{for(let f of c)t[f]&&(i[f]=async(...d)=>{let B=d.filter((g,C)=>C<2&&typeof g=="string").map(zs);await p(B,d);let m=await t[f](...d);return h?.(B),m})},u=async c=>{try{return zs(await t.realpath(c))}catch{return c}};l(["readFile","readFileBytes","readFileBuffer"],async([c])=>{if(await n(c),c=await u(c),await n(c),!await r.may(c,4))throw r.deny(c)}),l(["stat","lstat","readlink","realpath"],([c])=>n(c)),i.exists=async c=>(c=zs(c),await r.reach(c)?t.exists(c):(r.denied.add(c),!1));for(let c of["readdir","readdirWithFileTypes"])t[c]&&(i[c]=async p=>{let h=await u(zs(p));return await n(h),await r.may(h,4)?t[c](p):(r.deny(h,!0),[])});return l(["writeFile","appendFile","createExclusive"],([c])=>a(c),([c])=>o(c)),l(["mkdir"],async([c])=>{await t.exists(c)||await s(c)},([c])=>{for(let p=c;p!=="/"&&!r.owner.has(p);p=Hs(p))o(p)}),l(["rm"],([c])=>s(c),([c])=>{for(let p of r.owner.keys())(p===c||p.startsWith(c+"/"))&&r.owner.delete(p)}),l(["cp","link"],async([c,p])=>{if(await n(c),c=await u(c),await n(c),!await r.may(c,4))throw r.deny(c);await a(p)},([,c])=>o(c)),l(["mv"],async([c,p])=>{await s(c),await s(p)},([c,p])=>{r.owner.delete(c),r.owner.set(p,r.user)}),l(["symlink"],async(c,p)=>s(zs(p[1])),([,c])=>o(c)),l(["chmod","utimes"],async([c])=>{if(await n(c),r.user!=="root"&&await t.exists(c)&&r.ownerOf(c)!==r.user)throw r.deny(c)}),new Proxy(t,{get:(c,p)=>i[p]||(typeof c[p]=="function"?c[p].bind(c):c[p])})}commands(){let t=this,r={whoami:()=>Et(t.user+`
 `),logname:()=>Et(t.user+`
@@ -1771,7 +1766,7 @@ ${a}`),this.functions.length&&(a=this.functions.join(`
 Read files    cat  head  tail  less  wc
 Search, sort  grep  awk  sed  sort  uniq  cut  tr
 This machine  whoami  id  su  ps  uptime  uname  date
-For fun       fortune  rot13
+For fun       fortune
 
 Pipes, redirects, variables, loops and functions work.
 man NAME explains a command. Tab completes. Stuck? Type hint.
