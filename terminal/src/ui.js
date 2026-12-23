@@ -1,5 +1,6 @@
 // The terminal on the page: login box, scrollback, input line and phone key bar.
 import { Session, checkPassword } from './shell.js';
+import * as board from './board.js';
 import { USERS, ROOT_MOTD, CONGRATS } from './world.js';
 
 const $ = id => document.getElementById(id);
@@ -9,7 +10,7 @@ let solved = new Set(['guest']);
 try { for (const u of JSON.parse(localStorage.getItem(KEY) || '[]')) if (USERS[u]) solved.add(u); } catch { /* no storage */ }
 const save = u => { solved.add(u); try { localStorage.setItem(KEY, JSON.stringify([...solved])); } catch { /* no storage */ } };
 
-let session = null, mode = 'user', loginName = '', pending = '', busy = null, hist = [], histAt = 0, draft = '';
+let session = null, mode = 'user', loginName = '', pending = '', busy = null, hist = [], histAt = 0, draft = '', proof = '';
 
 // Everything is added as text, never as HTML. Colour codes become spans.
 function print(text, cls) {
@@ -32,6 +33,7 @@ function setPrompt() {
   const add = (t, c) => { const s = document.createElement('span'); s.textContent = t; s.className = c; promptEl.append(s); };
   if (mode === 'user') add('username: ', '');
   else if (mode === 'pass' || mode === 'su') add('password: ', '');
+  else if (mode === 'initials') add('initials: ', 'c33');
   else if (pending) add('> ', '');
   else { add(session.user, 'prompt-user'); add('@', 'prompt-at'); add('bradster', 'prompt-host'); add(':', ''); add(session.tilde, 'prompt-dir'); add(session.user === 'root' ? '# ' : '$ ', 'prompt-symbol'); }
   input.classList.toggle('masked', mode === 'pass' || mode === 'su');
@@ -64,12 +66,21 @@ async function submit() {
   try {
     if (mode === 'user') {
       echo(text); loginName = text.trim().toLowerCase();
-      if (loginName === 'guest') await logIn('guest'); else if (loginName) mode = 'pass';
+      if (loginName === 'guest') { await board.begin(); await logIn('guest'); } else if (loginName) mode = 'pass';
     } else if (mode === 'pass' || mode === 'su') {
       echo('');
       const good = await checkPassword(loginName, text);
+      if (good) { board.unlocked(loginName); if (loginName === 'root') proof = text.trim(); }
       if (mode === 'pass') { if (good) await logIn(loginName); else { print('Login incorrect\n\n'); mode = 'user'; } }
       else { mode = 'shell'; if (good) become(loginName); else print('su: Authentication failure\n'); }
+      if (good && loginName === 'root' && board.finished()) { print('Add yourself to the leaderboard: one to three letters.\nLeave it blank to skip.\n\n', 'c33'); mode = 'initials'; }
+    } else if (mode === 'initials') {
+      echo(text); const who = text.trim().toUpperCase();
+      if (!who) { mode = 'shell'; board.drop(); print('Skipped. Type leaderboard to see the others.\n'); }
+      else if (!/^[A-Z]{1,3}$/.test(who)) print('Letters only, up to three.\n');
+      else { line.hidden = true;
+        try { const mine = await board.submit(who, proof); mode = 'shell'; print(await board.table(mine)); }
+        catch (e) { print(e.message + '\n'); if (e.final) mode = 'shell'; else if (mode === 'initials') print('Try again, or leave it blank to skip.\n'); } }
     } else {
       echo(text);
       const full = pending ? pending + '\n' + text : text;
@@ -101,6 +112,10 @@ async function act(a) {
   if (a.type === 'su') { if (session.user === 'root' || a.user === 'guest') become(a.user); else { loginName = a.user; mode = 'su'; } }
   if (a.type === 'exit') { print('logout\n'); const back = session.stack.pop(); if (back) session.setUser(back.user, back.cwd); else setTimeout(loginScreen, 400); }
   if (a.type === 'rain') print(document.body.classList.toggle('festive') ? 'Festive rain is on. Close the terminal with the x to see it.\n' : 'Back to green rain. Type rain again for festive.\n');
+  if (a.type === 'board') {
+    if (!board.on) print('leaderboard: not open yet\n');
+    else try { print(await board.table()); } catch (e) { print(`leaderboard: ${e.message}\n`); }
+  }
   if (a.type === 'reboot') { print('The system will reboot now!\n'); setTimeout(loginScreen, 900); }
 }
 
@@ -119,7 +134,7 @@ async function key(k) {
   } else if (k === 'Ctrl-C') {
     if (busy) { busy.abort(); print('^C\n'); return; }
     echo((mode === 'shell' ? input.value : '') + '^C'); input.value = ''; pending = ''; histAt = hist.length;
-    if (mode === 'pass') mode = 'user'; if (mode === 'su') mode = 'shell'; setPrompt(); bottom();
+    if (mode === 'pass') mode = 'user'; if (mode === 'su') mode = 'shell'; if (mode === 'initials') { mode = 'shell'; board.drop(); } setPrompt(); bottom();
   } else if (k === 'Clear') { out.textContent = ''; }
   else { const a = input.selectionStart, b = input.selectionEnd; input.setRangeText(k, a, b, 'end'); }
 }

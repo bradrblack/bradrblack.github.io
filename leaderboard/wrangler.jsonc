@@ -1,0 +1,8 @@
+{
+  "name": "bradster-leaderboard",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // No database_id: wrangler creates the database on the first deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "bradster-leaderboard" }]
+}

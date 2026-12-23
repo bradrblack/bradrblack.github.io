@@ -131,6 +131,7 @@ ${s.user.padEnd(8)}  1481  0.0  0.0 pts/0    ${t} ps ${a.join(' ')}
       sudo: async (a, c) => { if (s.user !== 'root') return fail(`${s.user} is not in the sudoers file.\nThis incident will be reported.`);
         return a.length ? c.exec(a.map(x => `'${x.replace(/'/g, `'\\''`)}'`).join(' '), { cwd: c.cwd }) : fail('usage: sudo command'); },
       rain: () => { if (s.user !== 'root') return fail('rain: only root can change the weather'); s.action = { type: 'rain' }; return ok(); },
+      leaderboard: () => { s.action = { type: 'board' }; return ok(); },
       passwd: () => fail('passwd: Authentication token manipulation error', 10),
       reboot: () => s.user === 'root' ? (s.action = { type: 'reboot' }, ok()) : fail('Failed to reboot system: Interactive authentication required.'),
     };
@@ -259,7 +260,7 @@ const HELP = `Look around   ls  cd  pwd  tree  find  file
 Read files    cat  head  tail  less  wc
 Search, sort  grep  awk  sed  sort  uniq  cut  tr
 This machine  whoami  id  su  ps  uptime  uname  date
-For fun       fortune
+For fun       fortune  leaderboard
 
 Pipes, redirects, variables, loops and functions work.
 man NAME explains a command. Tab completes. Stuck? Type hint.
@@ -276,6 +277,7 @@ const MAN = {
   tr: ['swap characters', 'tr a-z A-Z < FILE'],
   su: ['become another user', 'su USER    asks for the password. exit goes back.'],
   rot13: ['shift letters 13 places', 'rot13 FILE, rot13 TEXT, or pipe text into it. Doing it twice undoes it.'],
+  leaderboard: ['fastest players to reach root', 'The clock starts when you first log in as guest.'],
   man: ['show the manual', 'You found it.'],
   hint: ['a nudge for the current account', 'Type it again for a bigger nudge.'],
 };
